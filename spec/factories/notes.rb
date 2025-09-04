@@ -1,0 +1,6 @@
+FactoryBot.define do
+  factory :note do
+    title { 'example' }
+    content { 'example' }
+  end
+end
