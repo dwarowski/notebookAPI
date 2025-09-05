@@ -14,7 +14,7 @@ class NotesController < ApplicationController
     if @note
       render json: @note
     else
-      render json: { status: :not_found }
+      render json: { error: 'Not found' }, status: :not_found
     end
   end
 
