@@ -1,0 +1,72 @@
+require 'rails_helper'
+
+RSpec.describe 'Notes', type: :request do
+  describe 'GET /notes' do
+    it 'returns collection of notes' do
+      create_list(:note, 5)
+      get notes_path
+      json = JSON.parse(response.body)
+
+      expect(response).to have_http_status(:ok)
+      expect(json.size).to eq(5)
+      expect(json).to all(include('title', 'content'))
+    end
+  end
+
+  describe 'GET /notes/:title' do
+    it 'return one note' do
+      note = create(:note, title: 'My Note', content: 'Some text')
+      get note_path(note.title)
+      json = JSON.parse(response.body)
+
+      expect(response).to have_http_status(:ok)
+      expect(json).to eq({
+                           'title' => note.title,
+                           'content' => note.content
+                         })
+    end
+  end
+
+  describe 'POST /notes' do
+    it 'create note' do
+      post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
+      expect(response).to have_http_status(:created)
+    end
+  end
+
+  describe 'DELETE /notes' do
+    it 'delete note' do
+      note = create(:note, title: 'My Note', content: 'Some text')
+      delete note_path(note.title)
+      expect(response).to have_http_status(:no_content)
+    end
+  end
+
+  describe 'PATCH /notes/:title' do
+    it 'updates partially note' do
+      note = create(:note, title: 'My Note', content: 'Some text')
+      patch note_path(note.title), params: { note: { title: 'New title' } }, as: :json
+      json = JSON.parse(response.body)
+
+      expect(response).to have_http_status(:ok)
+      expect(json).to eq({
+                           'title' => 'New title',
+                           'content' => note.content
+                         })
+    end
+  end
+
+  describe 'PUT /notes/:title' do
+    it 'updates note fully' do
+      note = create(:note, title: 'My Note', content: 'Some text')
+      put note_path(note.title), params: { note: { title: 'new title', content: 'new content' } }, as: :json
+      json = JSON.parse(response.body)
+
+      expect(response).to have_http_status(:ok)
+      expect(json).to eq({
+                           'title' => 'new title',
+                           'content' => 'new content'
+                         })
+    end
+  end
+end
