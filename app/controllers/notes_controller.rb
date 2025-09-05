@@ -1,0 +1,57 @@
+# frozen_string_literal: true
+
+class NotesController < ApplicationController
+  before_action :set_note, only: %i[show update destroy]
+
+  # GET /notes
+  def index
+    @notes = Note.all
+    render json: @notes
+  end
+
+  # GET /notes/:title
+  def show
+    if @note
+      render json: @note
+    else
+      render json: { status: :not_found }
+    end
+  end
+
+  # POST /notes
+  def create
+    @note = Note.new(note_params)
+
+    if @note.save
+      render json: @note, status: :created
+    else
+      render json: @note.errors, status: :unprocessable_entity
+    end
+  end
+
+  # PATCH/PUT /notes/:title
+  def update
+    if @note.update(note_params)
+      render json: @note
+    else
+      render json: @note.errors, status: :unprocessable_entity
+    end
+  end
+
+  # DELETE /notes/:title
+  def destroy
+    @note.destroy!
+  end
+
+  private
+
+  # Use callbacks to share common setup or constraints between actions.
+  def set_note
+    @note = Note.find_by(title: params.expect(:title))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def note_params
+    params.expect(note: %i[title content])
+  end
+end
