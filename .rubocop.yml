@@ -3,3 +3,5 @@ plugins:
   - rubocop-rspec
   - rubocop-rspec_rails
   # - rubocop-factory_bot
+inherit_gem:
+  rswag-specs: .rubocop_rspec_alias_config.yml
