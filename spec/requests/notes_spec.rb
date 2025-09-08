@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Notes', type: :request do
   describe 'GET /notes' do
-    it 'returns collection of notes' do
+    it 'returns collection of notes', :aggregate_failures do
       create_list(:note, 5)
       get notes_path
       json = JSON.parse(response.body)
@@ -14,7 +14,7 @@ RSpec.describe 'Notes', type: :request do
   end
 
   describe 'GET /notes/:title' do
-    it 'return one note' do
+    it 'return one note', :aggregate_failures do
       note = create(:note, title: 'My Note', content: 'Some text')
       get note_path(note.title)
       json = JSON.parse(response.body)
@@ -43,7 +43,7 @@ RSpec.describe 'Notes', type: :request do
   end
 
   describe 'PATCH /notes/:title' do
-    it 'updates partially note' do
+    it 'updates partially note', :aggregate_failures do
       note = create(:note, title: 'My Note', content: 'Some text')
       patch note_path(note.title), params: { note: { title: 'New title' } }, as: :json
       json = JSON.parse(response.body)
@@ -57,7 +57,7 @@ RSpec.describe 'Notes', type: :request do
   end
 
   describe 'PUT /notes/:title' do
-    it 'updates note fully' do
+    it 'updates note fully', :aggregate_failures do
       note = create(:note, title: 'My Note', content: 'Some text')
       put note_path(note.title), params: { note: { title: 'new title', content: 'new content' } }, as: :json
       json = JSON.parse(response.body)
