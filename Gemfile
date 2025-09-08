@@ -24,8 +24,12 @@ group :development, :test do
   gem 'factory_bot_rails', '~> 6.5'
 
   gem 'rspec-rails', '~> 8.0'
+
+  gem 'rubocop-rspec', require: false
 end
+
+gem 'ostruct'
 
 gem 'rswag', '~> 2.16'
 
-gem "active_model_serializers", "~> 0.10.15"
+gem 'active_model_serializers', '~> 0.10.15'
