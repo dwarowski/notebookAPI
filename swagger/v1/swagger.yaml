@@ -1,0 +1,87 @@
+---
+openapi: 3.0.1
+info:
+  title: NOTEBOOK API
+  version: v1
+paths:
+  "/notes":
+    get:
+      summary: list notes
+      responses:
+        '200':
+          description: succsesful
+    post:
+      summary: create note
+      parameters: []
+      responses:
+        '201':
+          description: created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+              required:
+              - title
+              - content
+        description: creates note
+  "/notes/{title}":
+    parameters:
+    - name: title
+      in: path
+      description: title
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show note
+      responses:
+        '200':
+          description: successful
+    patch:
+      summary: update note
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+        description: creates note
+    put:
+      summary: update note
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+              required:
+              - title
+              - content
+        description: creates note
+    delete:
+      summary: delete note
+      responses:
+        '204':
+          description: no content
