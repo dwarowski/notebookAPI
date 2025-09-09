@@ -84,6 +84,8 @@ test:
 #
 production:
   <<: *default
-  database: notebook_api_production
-  username: notebook_api
-  password: <%= ENV["NOTEBOOK_API_DATABASE_PASSWORD"] %>
+  host: <%= ENV["POSTGRES_HOST"] %>
+  port: <%= ENV["POSTGRES_PORT"] %>
+  database: <%= ENV["POSTGRES_DATABASE"] %>
+  username: <%= ENV["POSTGRES_USERNAME"] %>
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
