@@ -39,6 +39,27 @@ RSpec.describe 'Notes', type: :request do
       post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
       expect(response).to have_http_status(:created)
     end
+
+    it 'invalid title' do
+      post notes_path, params: { note: { title: '', content: 'content' } }, as: :json
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
+    it 'invalid content' do
+      post notes_path, params: { note: { title: 'title', content: '1234' } }, as: :json
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
+    it 'not uniq title' do
+      create(:note, title: 'title')
+      post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
+    it 'parse error' do
+      post notes_path, params: { note: {} }, as: :json
+      expect(response).to have_http_status(:bad_request)
+    end
   end
 
   describe 'DELETE /notes' do
