@@ -41,6 +41,26 @@ RSpec.describe 'notes', type: :request do
             { 'application/json' => { example: example } }
         end
       end
+
+      response 400, 'bad request' do
+        let(:note) { {} }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
+      end
+
+      response 422, 'unprocessable content' do
+        let(:note) { { title: '', content: '1234' } }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
+      end
     end
   end
 
@@ -48,11 +68,21 @@ RSpec.describe 'notes', type: :request do
     parameter name: 'title', in: :path, type: :string, description: 'title'
 
     get('show note') do
-      before do
-        create(:note, title: 'title')
+      response(200, 'successful') do
+        before do
+          create(:note, title: 'title')
+        end
+
+        let(:title) { 'title' }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
 
-      response(200, 'successful') do
+      response 404, 'not found' do
         let(:title) { 'title' }
 
         run_test! do |response|
@@ -89,17 +119,60 @@ RSpec.describe 'notes', type: :request do
             { 'application/json' => { example: example } }
         end
       end
+
+      response 404, 'not found' do
+        let(:title) { '2' }
+        let(:note) { attributes_for(:note) }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
+      end
+
+      response 422, 'unprocessable content' do
+        let(:title) { 'title' }
+        let(:note) { { title: '', content: '1234' } }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
+      end
+
+      response 400, 'bad request' do
+        let(:title) { 'title' }
+        let(:note) { {} }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
+      end
     end
 
     delete('delete note') do
-      before do
-        create(:note, title: 'title')
-      end
-
       response(204, 'no content') do
+        before do
+          create(:note, title: 'title')
+        end
+
         let(:title) { 'title' }
 
         run_test!
+      end
+
+      response 404, 'not found' do
+        let(:title) { 'title' }
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
     end
   end

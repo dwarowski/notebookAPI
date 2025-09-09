@@ -34,6 +34,21 @@ paths:
               example:
                 title: example 6
                 content: example
+        '400':
+          description: bad request
+          content:
+            application/json:
+              example:
+                error: 'param is missing or the value is empty or invalid: note'
+        '422':
+          description: unprocessable content
+          content:
+            application/json:
+              example:
+                title:
+                - can't be blank
+                content:
+                - is too short (minimum is 5 characters)
       requestBody:
         content:
           application/json:
@@ -66,6 +81,12 @@ paths:
               example:
                 title: title
                 content: example
+        '404':
+          description: not found
+          content:
+            application/json:
+              example:
+                error: Not found
     patch:
       summary: update note
       parameters: []
@@ -77,6 +98,27 @@ paths:
               example:
                 title: example 7
                 content: example
+        '404':
+          description: not found
+          content:
+            application/json:
+              example:
+                error: not found
+        '422':
+          description: unprocessable content
+          content:
+            application/json:
+              example:
+                title:
+                - can't be blank
+                content:
+                - is too short (minimum is 5 characters)
+        '400':
+          description: bad request
+          content:
+            application/json:
+              example:
+                error: 'param is missing or the value is empty or invalid: note'
       requestBody:
         content:
           application/json:
@@ -93,3 +135,9 @@ paths:
       responses:
         '204':
           description: no content
+        '404':
+          description: not found
+          content:
+            application/json:
+              example:
+                error: not found
