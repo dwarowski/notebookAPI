@@ -79,7 +79,7 @@ RSpec.describe 'Notes', type: :request do
   end
 
   describe 'PATCH /notes/:title' do
-    it 'updates partially note', :aggregate_failures do
+    it 'updates title', :aggregate_failures do
       note = create(:note, title: 'My Note', content: 'Some text')
       patch note_path(note.title), params: { note: { title: 'New title' } }, as: :json
       json = JSON.parse(response.body)
