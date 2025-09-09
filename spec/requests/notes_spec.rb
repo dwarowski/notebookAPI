@@ -27,6 +27,11 @@ RSpec.describe 'Notes', type: :request do
                            'content' => note.content
                          })
     end
+
+    it 'cant find record' do
+      get note_path('str')
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   describe 'POST /notes' do
