@@ -40,10 +40,14 @@ class NotesController < ApplicationController
 
   # DELETE /notes/:title
   def destroy
-    if set_note.nil?
-      render json: { error: 'not found' }, status: :not_found
+    if @note
+      if @note.destroy!
+        render json: @note
+      else
+        render json: @note.errors, status: :interntal_server_error
+      end
     else
-      @note.destroy!
+      render json: { error: 'not found' }, status: :not_found
     end
   end
 
