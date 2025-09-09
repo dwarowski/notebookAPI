@@ -68,6 +68,11 @@ RSpec.describe 'Notes', type: :request do
       delete note_path(note.title)
       expect(response).to have_http_status(:no_content)
     end
+
+    it 'delete not existing record' do
+      delete note_path('title')
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   describe 'PATCH /notes/:title' do
