@@ -41,6 +41,7 @@ RSpec.describe 'Notes', type: :request do
       expect(response).to have_http_status(:created)
     end
 
+    describe 'exceptions' do
     it 'invalid title' do
       post notes_path, params: { note: { title: '', content: 'content' } }, as: :json
       expect(response).to have_http_status(:unprocessable_content)
@@ -60,6 +61,7 @@ RSpec.describe 'Notes', type: :request do
     it 'parse error' do
       post notes_path, params: { note: {} }, as: :json
       expect(response).to have_http_status(:bad_request)
+      end
     end
   end
 
