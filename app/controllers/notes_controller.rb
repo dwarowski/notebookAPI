@@ -52,6 +52,8 @@ class NotesController < ApplicationController
   # Use callbacks to share common setup or constraints between actions.
   def set_note
     @note = Note.find_by(title: params.expect(:title))
+  rescue StandardError => e
+    raise ActionController::BadRequest, e.message
   end
 
   # Only allow a list of trusted parameters through.
