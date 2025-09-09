@@ -323,9 +323,9 @@ DEPENDENCIES
   rails (~> 8.0.2, >= 8.0.2.1)
   rspec-rails (~> 8.0)
   rswag (~> 2.16)
-  rubocop-rails (~> 2.33)
+  rubocop-rails
   rubocop-rspec
-  rubocop-rspec_rails (~> 2.31)
+  rubocop-rspec_rails
   tzinfo-data
 
 BUNDLED WITH

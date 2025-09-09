@@ -1,0 +1,36 @@
+# Игнорим git-репозиторий
+.git
+.gitignore
+
+# Логи и временные файлы
+log/*
+tmp/*
+!log/.keep
+!tmp/.keep
+
+# pid-файл сервера
+/tmp/pids/*
+/tmp/sockets/*
+
+# node_modules (если API без фронта — всё равно не нужно)
+node_modules
+yarn-error.log
+
+# тестовые и локальные артефакты
+coverage
+spec
+test
+
+# конфиги редакторов/IDE
+*.swp
+*.swo
+*.idea
+*.vscode
+
+# кэш bundler
+.bundle
+vendor/bundle
+
+# окружение
+.env
+.env.*
