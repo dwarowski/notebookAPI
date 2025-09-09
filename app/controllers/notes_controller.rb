@@ -31,10 +31,14 @@ class NotesController < ApplicationController
 
   # PATCH/PUT /notes/:title
   def update
-    if @note.update(note_params)
-      render json: @note
+    if @note
+      if @note.update(note_params)
+        render json: @note
+      else
+        render json: @note.errors, status: :unprocessable_content
+      end
     else
-      render json: @note.errors, status: :unprocessable_content
+      render json: { error: 'not found' }, status: :not_found
     end
   end
 
