@@ -53,5 +53,7 @@ class NotesController < ApplicationController
   # Only allow a list of trusted parameters through.
   def note_params
     params.expect(note: %i[title content])
+  rescue StandardError => e
+    raise ActionController::BadRequest, e.message
   end
 end
