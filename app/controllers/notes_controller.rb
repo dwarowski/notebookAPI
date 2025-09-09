@@ -46,7 +46,7 @@ class NotesController < ApplicationController
   def destroy
     if @note
       if @note.destroy!
-        render json: @note
+        render status: :no_content
       else
         render json: @note.errors, status: :interntal_server_error
       end
