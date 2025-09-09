@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :note do
-    title { 'example' }
+    sequence(:title) { |n| "example #{n}" }
     content { 'example' }
   end
 end
