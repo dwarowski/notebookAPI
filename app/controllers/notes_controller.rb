@@ -25,7 +25,7 @@ class NotesController < ApplicationController
     if @note.save
       render json: @note, status: :created
     else
-      render json: @note.errors, status: :unprocessable_entity
+      render json: @note.errors, status: :unprocessable_content
     end
   end
 
@@ -34,7 +34,7 @@ class NotesController < ApplicationController
     if @note.update(note_params)
       render json: @note
     else
-      render json: @note.errors, status: :unprocessable_entity
+      render json: @note.errors, status: :unprocessable_content
     end
   end
 
