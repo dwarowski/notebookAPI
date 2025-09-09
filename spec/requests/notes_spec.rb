@@ -42,25 +42,25 @@ RSpec.describe 'Notes', type: :request do
     end
 
     describe 'exceptions' do
-    it 'invalid title' do
-      post notes_path, params: { note: { title: '', content: 'content' } }, as: :json
-      expect(response).to have_http_status(:unprocessable_content)
-    end
+      it 'invalid title' do
+        post notes_path, params: { note: { title: '', content: 'content' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
 
-    it 'invalid content' do
-      post notes_path, params: { note: { title: 'title', content: '1234' } }, as: :json
-      expect(response).to have_http_status(:unprocessable_content)
-    end
+      it 'invalid content' do
+        post notes_path, params: { note: { title: 'title', content: '1234' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
 
-    it 'not uniq title' do
-      create(:note, title: 'title')
-      post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
-      expect(response).to have_http_status(:unprocessable_content)
-    end
+      it 'not uniq title' do
+        create(:note, title: 'title')
+        post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
 
-    it 'parse error' do
-      post notes_path, params: { note: {} }, as: :json
-      expect(response).to have_http_status(:bad_request)
+      it 'parse error' do
+        post notes_path, params: { note: {} }, as: :json
+        expect(response).to have_http_status(:bad_request)
       end
     end
   end
@@ -90,19 +90,49 @@ RSpec.describe 'Notes', type: :request do
                            'content' => note.content
                          })
     end
-  end
 
-  describe 'PUT /notes/:title' do
-    it 'updates note fully', :aggregate_failures do
+    it 'updates content', :aggregate_failures do
       note = create(:note, title: 'My Note', content: 'Some text')
-      put note_path(note.title), params: { note: { title: 'new title', content: 'new content' } }, as: :json
+      patch note_path(note.title), params: { note: { content: 'New content' } }, as: :json
       json = JSON.parse(response.body)
 
       expect(response).to have_http_status(:ok)
       expect(json).to eq({
-                           'title' => 'new title',
-                           'content' => 'new content'
+                           'title' => note.title,
+                           'content' => 'New content'
                          })
+    end
+
+    describe 'exceptions' do
+      it 'update not existing record' do
+        patch note_path('title')
+        expect(response).to have_http_status(:not_found)
+      end
+
+      it 'invalid title' do
+        note = create(:note, title: 'My Note', content: 'Some text')
+        patch note_path(note.title), params: { note: { title: '' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      it 'invalid content' do
+        note = create(:note, title: 'My Note', content: 'Some text')
+        patch note_path(note.title), params: { note: { content: '1234' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      it 'not uniq title' do
+        note = create(:note, title: 'My Note', content: 'Some text')
+        create(:note, title: 'title', content: 'Some text')
+        patch note_path(note.title), params: { note: { title: 'title' } }, as: :json
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      it 'parse error' do
+        note = create(:note, title: 'My Note', content: 'Some text')
+        patch note_path(note.title), params: { note: {} }, as: :json
+        expect(response).to have_http_status(:bad_request)
+      end
     end
   end
 end
