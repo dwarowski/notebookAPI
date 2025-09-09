@@ -6,7 +6,15 @@ RSpec.describe 'notes', type: :request do
   path '/notes' do
     get('list notes') do
       response 200, 'succsesful' do
-        run_test!
+        before do
+          create_list(:note, 5)
+        end
+
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
     end
 
@@ -27,7 +35,11 @@ RSpec.describe 'notes', type: :request do
       response(201, 'created') do
         let(:note) { attributes_for(:note) }
 
-        run_test!
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
     end
   end
@@ -43,7 +55,11 @@ RSpec.describe 'notes', type: :request do
       response(200, 'successful') do
         let(:title) { 'title' }
 
-        run_test!
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
     end
 
@@ -67,7 +83,11 @@ RSpec.describe 'notes', type: :request do
         let(:title) { 'title' }
         let(:note) { attributes_for(:note) }
 
-        run_test!
+        run_test! do |response|
+          example = JSON.parse(response.body)
+          RSpec.current_example.metadata[:response][:content] =
+            { 'application/json' => { example: example } }
+        end
       end
     end
 
