@@ -2,6 +2,7 @@
 
 require 'rails_helper'
 
+# rubocop:disable RSpec/ExampleLength, Lint/MissingCopEnableDirective
 RSpec.describe 'Notes', type: :request do
   describe 'GET /notes' do
     it 'returns collection of notes', :aggregate_failures do
