@@ -3,11 +3,16 @@
 require 'swagger_helper'
 
 RSpec.describe 'notes', type: :request do
+  let(:user) { create(:user) }
+  let(:Authorization) { "Bearer #{user.token}" }
+
   path '/notes' do
+    parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token', required: true
+
     get('list notes') do
       response 200, 'succsesful' do
         before do
-          create_list(:note, 5)
+          create_list(:note, 5, user: user)
         end
 
         run_test! do |response|
@@ -65,12 +70,13 @@ RSpec.describe 'notes', type: :request do
   end
 
   path '/notes/{title}' do
+    parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token', required: true
     parameter name: 'title', in: :path, type: :string, description: 'title'
 
     get('show note') do
       response(200, 'successful') do
         before do
-          create(:note, title: 'title')
+          create(:note, title: 'title', user: user)
         end
 
         let(:title) { 'title' }
@@ -106,7 +112,7 @@ RSpec.describe 'notes', type: :request do
                   }
                 }
       before do
-        create(:note, title: 'title')
+        create(:note, title: 'title', user: user)
       end
 
       response(200, 'successful') do
@@ -157,7 +163,7 @@ RSpec.describe 'notes', type: :request do
     delete('delete note') do
       response(204, 'no content') do
         before do
-          create(:note, title: 'title')
+          create(:note, title: 'title', user: user)
         end
 
         let(:title) { 'title' }
