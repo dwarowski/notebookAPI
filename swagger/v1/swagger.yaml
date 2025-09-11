@@ -3,52 +3,87 @@ openapi: 3.0.1
 info:
   title: NOTEBOOK API
   version: v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- bearerAuth: []
 paths:
+  "/register":
+    post:
+      summary: register auth
+      tags:
+      - - Auth
+      security: []
+      parameters: []
+      responses:
+        '201':
+          description: successful
+        '422':
+          description: unprocessable content
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+              - username
+              - password
+        description: register cred
+  "/login":
+    post:
+      summary: login auth
+      tags:
+      - - Auth
+      security: []
+      parameters: []
+      responses:
+        '200':
+          description: successful
+        '401':
+          description: unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+              - username
+              - password
+        description: login cred
   "/notes":
     get:
       summary: list notes
+      tags:
+      - - Notes
       responses:
         '200':
           description: succsesful
-          content:
-            application/json:
-              example:
-              - title: example 1
-                content: example
-              - title: example 2
-                content: example
-              - title: example 3
-                content: example
-              - title: example 4
-                content: example
-              - title: example 5
-                content: example
     post:
       summary: create note
+      tags:
+      - - Notes
       parameters: []
       responses:
         '201':
           description: created
-          content:
-            application/json:
-              example:
-                title: example 6
-                content: example
         '400':
           description: bad request
-          content:
-            application/json:
-              example:
-                error: 'param is missing or the value is empty or invalid: note'
         '422':
           description: unprocessable content
-          content:
-            application/json:
-              example:
-                title:
-                - can't be blank
-                content:
-                - is too short (minimum is 5 characters)
       requestBody:
         content:
           application/json:
@@ -73,52 +108,27 @@ paths:
         type: string
     get:
       summary: show note
+      tags:
+      - - Notes
       responses:
         '200':
           description: successful
-          content:
-            application/json:
-              example:
-                title: title
-                content: example
         '404':
           description: not found
-          content:
-            application/json:
-              example:
-                error: Not found
     patch:
       summary: update note
+      tags:
+      - - Notes
       parameters: []
       responses:
         '200':
           description: successful
-          content:
-            application/json:
-              example:
-                title: example 7
-                content: example
         '404':
           description: not found
-          content:
-            application/json:
-              example:
-                error: not found
         '422':
           description: unprocessable content
-          content:
-            application/json:
-              example:
-                title:
-                - can't be blank
-                content:
-                - is too short (minimum is 5 characters)
         '400':
           description: bad request
-          content:
-            application/json:
-              example:
-                error: 'param is missing or the value is empty or invalid: note'
       requestBody:
         content:
           application/json:
@@ -132,12 +142,10 @@ paths:
         description: creates note
     delete:
       summary: delete note
+      tags:
+      - - Notes
       responses:
         '204':
           description: no content
         '404':
           description: not found
-          content:
-            application/json:
-              example:
-                error: not found
