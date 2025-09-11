@@ -23,5 +23,7 @@ class AuthController < ApplicationController
 
   def user_params
     params.permit(:username, :password)
+  rescue StandardError => e
+    raise ActionController::BadRequest, e.message
   end
 end
