@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::API
-  before_action :authenticate_user!, except: %i[register login]
+  before_action :authenticate_user!
 
   attr_reader :current_user
 
