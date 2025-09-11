@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :user do
-    username { 'MyString' }
+    sequence(:username) { |n| "example #{n}" }
     password_digest { 'MyString' }
-    token { 'MyString' }
   end
 end
