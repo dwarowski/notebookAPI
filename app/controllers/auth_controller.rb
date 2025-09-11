@@ -14,7 +14,7 @@ class AuthController < ApplicationController
       user.regenerate_api_key
       render json: { token: user.token }
     else
-      render json: { error: 'Invalid email or password' }, status: :unauthorized
+      render json: { error: 'Invalid username or password' }, status: :unauthorized
     end
   end
 
