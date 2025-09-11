@@ -14,7 +14,7 @@ RSpec.describe 'auth', type: :request do
                     username: { type: :string },
                     password: { type: :string }
                   },
-                  required: %w[title content]
+                  required: %w[username password]
                 }
       response(201, 'successful') do
         let(:credentials) { { username: 'user', password: 'pass' } }
@@ -51,7 +51,7 @@ RSpec.describe 'auth', type: :request do
                     username: { type: :string },
                     password: { type: :string }
                   },
-                  required: %w[title content]
+                  required: %w[username password]
                 }
       before do
         create(:user, username: 'user', password: 'pass')
