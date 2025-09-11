@@ -4,7 +4,8 @@ require 'rails_helper'
 
 RSpec.describe Note, type: :model do
   it 'Valid if title is empty and content gt 5 letters' do
-    note = described_class.new(title: 'example', content: 'example')
+    user = create(:user)
+    note = described_class.new(title: 'example', content: 'example', user: user)
     expect(note).to be_valid
   end
 
