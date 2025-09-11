@@ -29,7 +29,7 @@ group :development, :test do
 
   gem 'rubocop-rspec_rails', require: false
 
-  # gem 'rubocop-factory_bot', require: false
+  gem 'rubocop-factory_bot', require: false
 end
 
 gem 'ostruct'
