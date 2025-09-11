@@ -5,7 +5,7 @@ class NotesController < ApplicationController
 
   # GET /notes
   def index
-    @notes = Note.all
+    @notes = current_user.notes
     render json: @notes
   end
 
@@ -20,7 +20,7 @@ class NotesController < ApplicationController
 
   # POST /notes
   def create
-    @note = Note.new(note_params)
+    @note = current_user.notes.build(note_params)
 
     if @note.save
       render json: @note, status: :created
@@ -59,7 +59,7 @@ class NotesController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_note
-    @note = Note.find_by(title: params.expect(:title))
+    @note = current_user.notes.find_by(title: params.expect(:title))
   rescue StandardError => e
     raise ActionController::BadRequest, e.message
   end
