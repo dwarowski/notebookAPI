@@ -10,6 +10,7 @@ RSpec.describe 'notes', type: :request do
     parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token', required: true
 
     get('list notes') do
+      tags ['Notes']
       response 200, 'succsesful' do
         before do
           create_list(:note, 5, user: user)
@@ -24,6 +25,7 @@ RSpec.describe 'notes', type: :request do
     end
 
     post('create note') do
+      tags ['Notes']
       consumes 'application/json'
       parameter name: :note,
                 description: 'creates note',
@@ -74,6 +76,7 @@ RSpec.describe 'notes', type: :request do
     parameter name: 'title', in: :path, type: :string, description: 'title'
 
     get('show note') do
+      tags ['Notes']
       response(200, 'successful') do
         before do
           create(:note, title: 'title', user: user)
@@ -100,6 +103,7 @@ RSpec.describe 'notes', type: :request do
     end
 
     patch('update note') do
+      tags ['Notes']
       consumes 'application/json'
       parameter name: :note,
                 description: 'creates note',
@@ -161,6 +165,7 @@ RSpec.describe 'notes', type: :request do
     end
 
     delete('delete note') do
+      tags ['Notes']
       response(204, 'no content') do
         before do
           create(:note, title: 'title', user: user)

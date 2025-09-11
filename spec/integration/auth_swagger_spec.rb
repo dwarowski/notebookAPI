@@ -3,6 +3,7 @@ require 'swagger_helper'
 RSpec.describe 'auth', type: :request do
   path '/register' do
     post('register auth') do
+      tags ['Auth']
       security []
       consumes 'application/json'
       parameter name: :credentials,
@@ -40,6 +41,7 @@ RSpec.describe 'auth', type: :request do
 
   path '/login' do
     post('login auth') do
+      tags ['Auth']
       security []
       consumes 'application/json'
       parameter name: :credentials,
