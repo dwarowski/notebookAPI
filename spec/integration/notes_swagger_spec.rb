@@ -7,8 +7,6 @@ RSpec.describe 'notes', type: :request do
   let(:Authorization) { "Bearer #{user.token}" }
 
   path '/notes' do
-    parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token', required: true
-
     get('list notes') do
       tags ['Notes']
       response 200, 'succsesful' do
@@ -72,7 +70,6 @@ RSpec.describe 'notes', type: :request do
   end
 
   path '/notes/{title}' do
-    parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token', required: true
     parameter name: 'title', in: :path, type: :string, description: 'title'
 
     get('show note') do
