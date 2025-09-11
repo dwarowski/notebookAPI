@@ -15,6 +15,11 @@ RSpec.describe 'Notes', type: :request do
       expect(json.size).to eq(5)
       expect(json).to all(include('title', 'content'))
     end
+
+    it 'unauthorized' do
+      get notes_path
+      expect(response).to have_http_status(:unauthorized)
+    end
   end
 
   describe 'GET /notes/:title' do
@@ -36,6 +41,13 @@ RSpec.describe 'Notes', type: :request do
       get note_path('str'), headers: { 'Authorization' => "Bearer #{user.token}" }
       expect(response).to have_http_status(:not_found)
     end
+
+    it 'unauthorized' do
+      user = create(:user)
+      note = create(:note, title: 'My Note', content: 'Some text', user: user)
+      get note_path(note.title)
+      expect(response).to have_http_status(:unauthorized)
+    end
   end
 
   describe 'POST /notes' do
@@ -47,6 +59,11 @@ RSpec.describe 'Notes', type: :request do
     end
 
     describe 'exceptions' do
+      it 'unauthorized' do
+        post notes_path, params: { note: { title: 'title', content: 'content' } }, as: :json
+        expect(response).to have_http_status(:unauthorized)
+      end
+
       it 'invalid title' do
         user = create(:user)
         post notes_path, params: { note: { title: '', content: 'content' } }, as: :json,
@@ -89,6 +106,13 @@ RSpec.describe 'Notes', type: :request do
       user = create(:user)
       delete note_path('title'), headers: { 'Authorization' => "Bearer #{user.token}" }
       expect(response).to have_http_status(:not_found)
+    end
+
+    it 'unauthorized' do
+      user = create(:user)
+      note = create(:note, title: 'My Note', content: 'Some text', user: user)
+      delete note_path(note.title)
+      expect(response).to have_http_status(:unauthorized)
     end
   end
 
@@ -159,6 +183,13 @@ RSpec.describe 'Notes', type: :request do
         patch note_path(note.title), params: { note: {} }, as: :json,
                                      headers: { 'Authorization' => "Bearer #{user.token}" }
         expect(response).to have_http_status(:bad_request)
+      end
+
+      it 'unauthorized' do
+        user = create(:user)
+        note = create(:note, title: 'My Note', content: 'Some text', user: user)
+        patch note_path(note.title), params: { note: { content: 'New content' } }, as: :json
+        expect(response).to have_http_status(:unauthorized)
       end
     end
   end
